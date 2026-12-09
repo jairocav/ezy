@@ -1,0 +1,9 @@
+---
+import Base from '../layouts/Base.astro';
+import AcademyCTA from '../components/AcademyCTA.astro';
+import {programs,photo,faq} from '../content/academy';
+import {staticContext} from '../server/page';
+export const prerender=true;
+const {site,viewer}=await staticContext(Astro.request);
+---
+<Base site={site} viewer={viewer} isStatic title="Matrículas e FAQ" description="Seu próximo passo começa com uma escolha consciente. Entenda o caminho e tire suas principais dúvidas."><main><header class="page-intro wrap"><a class="breadcrumb" href="/">Início / Matrículas e FAQ</a><h1>Matrículas e FAQ</h1><p>Seu próximo passo começa com uma escolha consciente. Entenda o caminho e tire suas principais dúvidas.</p></header><section class="wrap enrollment"><div><h2>Da vontade de servir<br/>ao primeiro passo.</h2><ol class="steps"><li><strong>Conheça os cursos</strong><p>Compare o conteúdo e o formato com seu momento de vida.</p></li><li><strong>Confira as condições oficiais</strong><p>Confirme datas, investimento, requisitos e certificação com a escola.</p></li><li><strong>Acesse a comunidade</strong><p>Participe da comunidade e acompanhe os comunicados da Academia. Essa participação não confirma matrícula em um curso.</p></li></ol><p class="notice">Os quatro cursos estão em desenvolvimento ou com matrículas a confirmar. Os links de inscrição, pagamento e eventual lista de interesse serão divulgados quando disponíveis.</p><a class="button" href="/join">Conhecer a comunidade ↗</a><p class="small muted">Já faz parte? <a href="/login">Acesse a área do aluno.</a></p></div><div class="faq"><h2>Perguntas frequentes</h2>{faq.map(([q,a])=><details><summary>{q}<span aria-hidden="true">+</span></summary><p>{a}</p></details>)}</div></section><AcademyCTA/></main></Base>

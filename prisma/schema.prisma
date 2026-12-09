@@ -1,0 +1,131 @@
+// The Site Database's schema (Prisma ORM 7). Change it, then run
+// `npx prisma migrate dev --name <what-changed>` against the Preview Database
+// and wrap the new migration.sql in BEGIN; … COMMIT; (see AGENTS.md).
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+  // The client runs in the Cloudflare Workers runtime, never in Node.
+  runtime  = "workerd"
+}
+
+// The connection string is NOT here: prisma.config.ts reads DATABASE_URL from
+// the environment, which the platform sets (the Build never gets one).
+datasource db {
+  provider = "postgresql"
+}
+
+/// The v0.1 starter's example table, no longer used by any screen. Kept because
+/// dropping a table needs a migration and the owner's approval.
+model Note {
+  id        Int      @id @default(autoincrement())
+  /// Shown as written. Never store a member's email address here.
+  body      String   @db.VarChar(500)
+  author    String?  @db.VarChar(80)
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@index([createdAt])
+  @@map("notes")
+}
+
+/// A job on the job board (`/jobs`, `/jobs/<slug>`). Site admins
+/// (`community:site:update`) post and edit them from `/portal/jobs`.
+model Job {
+  id          Int      @id @default(autoincrement())
+  /// URL name, unique: `/jobs/<slug>`.
+  slug        String   @unique @db.VarChar(120)
+  title       String   @db.VarChar(120)
+  company     String   @db.VarChar(80)
+  location    String   @db.VarChar(80)
+  /// `full-time`, `part-time`, `contract` or `internship`.
+  type        String   @default("full-time") @db.VarChar(20)
+  remote      Boolean  @default(false)
+  /// Plain text; paragraphs separated by blank lines.
+  description String   @db.VarChar(10000)
+  /// Where to apply: an https URL or a mailto: link the poster chose to publish.
+  applyUrl    String   @map("apply_url") @db.VarChar(500)
+  /// `open` (listed) or `closed` (kept, not listed).
+  status      String   @default("open") @db.VarChar(10)
+  /// The admin's community profile that posted it.
+  createdBy   Int      @map("created_by")
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  @@index([status, id])
+  @@map("jobs")
+}
+
+/// A file a signed-in member uploaded from `/portal/uploads`. The bytes live
+/// on the community's CDN (presign → PUT → register); this row keeps the
+/// public URL the platform returned.
+model Upload {
+  id           Int      @id @default(autoincrement())
+  /// The uploader's community profile (`/api/auth/me` → `profile.id`).
+  profileId    Int      @map("profile_id")
+  url          String   @db.VarChar(1000)
+  originalName String   @map("original_name") @db.VarChar(100)
+  fileType     String   @map("file_type") @db.VarChar(20)
+  fileSize     Int      @map("file_size")
+  createdAt    DateTime @default(now()) @map("created_at")
+
+  @@index([profileId, id])
+  @@map("uploads")
+}
+
+/// First-party ebook requests and member follow-up. Email is never projected to a browser.
+model CrmContact {
+  id                     Int       @id @default(autoincrement())
+  name                   String    @db.VarChar(100)
+  email                  String?   @unique @db.VarChar(254)
+  phone                  String?   @db.VarChar(25)
+  profileId              Int?      @unique @map("profile_id")
+  profileSlug            String?   @map("profile_slug") @db.VarChar(150)
+  source                 String    @db.VarChar(30)
+  stage                  String    @default("Novo interesse") @db.VarChar(40)
+  interest               String?   @db.VarChar(80)
+  experience             String?   @db.VarChar(80)
+  area                   String?   @db.VarChar(80)
+  invitationConsent      Boolean   @default(false) @map("invitation_consent")
+  consentAt              DateTime? @map("consent_at")
+  privacyVersion         String?   @map("privacy_version") @db.VarChar(30)
+  downloadTokenHash      String?   @unique @map("download_token_hash") @db.VarChar(64)
+  downloadTokenExpiresAt DateTime? @map("download_token_expires_at")
+  downloadClickedAt      DateTime? @map("download_clicked_at")
+  notes                  String    @default("") @db.VarChar(5000)
+  owner                  String    @default("") @db.VarChar(100)
+  nextAction             String    @default("") @map("next_action") @db.VarChar(250)
+  nextActionAt           DateTime? @map("next_action_at")
+  createdBy              Int?      @map("created_by")
+  updatedBy              Int?      @map("updated_by")
+  createdAt              DateTime  @default(now()) @map("created_at")
+  updatedAt              DateTime  @updatedAt @map("updated_at")
+
+  @@index([stage, id])
+  @@index([source, id])
+  @@index([nextActionAt, id])
+  @@map("crm_contacts")
+}
+
+model EbookSettings {
+  id            Int      @id @default(1)
+  title         String   @default("Primeiros passos na capelania") @db.VarChar(120)
+  description   String   @default("Um convite para conhecer a capelania e refletir sobre o cuidado com o próximo.") @db.VarChar(500)
+  downloadUrl   String   @default("") @map("download_url") @db.VarChar(1000)
+  enabled       Boolean  @default(false)
+  inviteSubject String   @default("Vamos continuar essa caminhada na capelania?") @map("invite_subject") @db.VarChar(150)
+  inviteBody    String   @default("") @map("invite_body") @db.VarChar(4000)
+  updatedBy     Int?     @map("updated_by")
+  updatedAt     DateTime @updatedAt @map("updated_at")
+
+  @@map("ebook_settings")
+}
+
+/// One rolling rate-limit row per hashed network address, never the address itself.
+model CrmRateLimit {
+  key       String   @id @db.VarChar(64)
+  startedAt DateTime @default(now()) @map("started_at")
+  attempts  Int      @default(1)
+
+  @@index([startedAt])
+  @@map("crm_rate_limits")
+}

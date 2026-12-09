@@ -1,0 +1,75 @@
+---
+/**
+ * The blog, as a publication: masthead, search, and the story list. Rendered
+ * on the server from `GET /site-api/posts` (in-process). Search and paging are
+ * plain query strings (`/blog?search=…&page=2`), so every result is a real,
+ * shareable, crawlable URL.
+ */
+import BrandMark from '../../components/BrandMark.astro';
+import PostRow from '../../components/PostRow.astro';
+import Base from '../../layouts/Base.astro';
+import type {PostsPage} from '../../lib/types';
+import {read} from '../../server/backend';
+import {pageContext} from '../../server/page';
+
+const PER_PAGE = 10;
+const page = Math.max(1, Number(Astro.url.searchParams.get('page')) || 1);
+const search = (Astro.url.searchParams.get('search') ?? '').trim().slice(0, 100);
+
+const {api, site, viewer} = await pageContext(Astro.request, Astro.response);
+const result = await read<PostsPage>(
+  api.posts.$get({query: {page: String(page), perPage: String(PER_PAGE), search}})
+);
+const posts = result?.posts ?? [];
+const name = site?.name ?? 'Community';
+const href = (n: number) => {
+  const params = new URLSearchParams();
+  if (search) params.set('search', search);
+  if (n > 1) params.set('page', String(n));
+  const qs = params.toString();
+  return qs ? `/blog?${qs}` : '/blog';
+};
+const [featured, ...rest] = page === 1 && !search ? posts : [null, ...posts];
+---
+
+<Base site={site} viewer={viewer} title="Blog" description={`Reflexões e aprendizados sobre capelania em ${name}.`}>
+  <main class="pub">
+    <header class="page-intro"><a class="breadcrumb" href="/">Início / Blog</a><h1>Palavras que acolhem.</h1><p>Reflexões, aprendizados e conversas sobre capelania e cuidado com o próximo.</p></header>
+    <form class="pub-search" action="/blog" method="get" role="search" novalidate>
+      <label for="blog-search">Buscar no blog</label><input id="blog-search" type="search" name="search" value={search} placeholder="O que você quer aprender?" maxlength="100" />
+      <button class="button" type="submit">Buscar</button>
+    </form>
+    {search && (
+      <p class="muted small pub-results">
+        {posts.length === 0 ? 'Nenhuma publicação encontrada para' : 'Resultados para'} “{search}” · <a href="/blog">Limpar busca</a>
+      </p>
+    )}
+
+    {
+      featured && (
+        <a class="pub-featured" href={`/blog/${encodeURIComponent(featured.slug)}`}>
+          {featured.coverUrl && <img src={featured.coverUrl} alt="" loading="eager" />}
+          <h2>{featured.title}</h2>
+          {featured.excerpt && <p class="pub-subtitle">{featured.excerpt}</p>}
+        </a>
+      )
+    }
+
+    <div class="pub-list">
+      {rest.filter(Boolean).map(post => <PostRow post={post!} />)}
+    </div>
+
+    {!result && <p class="notice">Não foi possível carregar o blog agora. <a href="/blog">Tentar novamente</a></p>}
+    {result && posts.length === 0 && !search && <p class="lede center">Novas reflexões estão a caminho. As publicações da comunidade aparecerão aqui.</p>}
+
+    {
+      (page > 1 || result?.hasMore) && (
+        <nav class="pager">
+          {page > 1 && <a href={href(page - 1)}>← Anteriores</a>}
+          <span class="muted small">Página {page}</span>
+          {result?.hasMore && <a href={href(page + 1)}>Próximas →</a>}
+        </nav>
+      )
+    }
+  </main>
+</Base>

@@ -1,0 +1,5 @@
+---
+import {photo} from '../content/academy';
+const {program: p} = Astro.props;
+---
+<article class="program-card"><a class="program-image" href={`/programas#${p.slug}`}><img src={photo(p.image,700)} alt={`Imagem ilustrativa do curso ${p.title}`} width="700" height="440" loading="lazy" /><span>{p.format}</span></a><div class="program-content"><p class="category">{p.category}</p><h3><a href={`/programas#${p.slug}`}>{p.title}</a></h3><p>{p.text}</p><div class="course-meta"><span>{p.duration}</span><span>{p.hours}</span></div><div class="course-bottom"><div><del class="price-original" aria-label={`Preço original: ${p.regularPrice}`}>{p.regularPrice}</del><strong>{p.price}</strong><small class="price-promo">Promocional</small></div><a href={`/programas#${p.slug}`} aria-label={`Conheça ${p.title}`}>Conhecer curso <span aria-hidden="true">↗</span></a></div></div></article>

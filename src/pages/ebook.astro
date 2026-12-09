@@ -1,0 +1,64 @@
+---
+import Base from "../layouts/Base.astro";
+import { staticContext } from "../server/page";
+export const prerender = true;
+const { site, viewer } = await staticContext(Astro.request);
+---
+
+<Base
+  site={site}
+  viewer={viewer}
+  isStatic
+  title="E-book gratuito de Capelania"
+  description="Receba gratuitamente o e-book de Jairo Cavalcante e conheça quatro ferramentas de relacionamento para acolher com mais sensibilidade na capelania hospitalar."
+>
+  <main class="wrap ebook-page">
+    <section>
+      <a class="breadcrumb" href="/">
+        Início / E-book
+      </a>
+      <p class="section-label">E-BOOK GRATUITO · PROFESSOR JAIRO CAVALCANTE</p>
+      <h1>Quer aprender a acolher <em>com mais sensibilidade?</em></h1>
+      <p>Ganhe um e-book gratuito de capelania e descubra quatro ferramentas para fortalecer sua presença junto a quem precisa de cuidado.</p>
+      <h2>Quatro Ferramentas de Relacionamento do Capelão Hospitalar</h2>
+      <p>Em 19 páginas, o professor Jairo Cavalcante apresenta atitudes essenciais para o cuidado humano e espiritual:</p>
+      <ul class="check-list">
+        <li><strong>Solidariedade:</strong> refletir sobre como estar ao lado de quem precisa.</li>
+        <li><strong>Empatia:</strong> compreender a experiência do outro com sensibilidade.</li>
+        <li><strong>Resiliência:</strong> conhecer sua importância diante das dificuldades.</li>
+        <li><strong>Compaixão:</strong> aproximar acolhimento e cuidado com o próximo.</li>
+      </ul>
+      <p><strong>Preencha o formulário e libere seu acesso gratuito.</strong> Você receberá o ebook por email após concluir o envio. Sem pagamento e sem necessidade de criar uma conta.</p>
+      <img
+        src="/images/ebook-ao-lado-do-leito.png"
+        class="ebook-cover"
+        alt="Capa do ebook Ao lado do leito: Quatro ferramentas de relacionamento na capelania hospitalar, de Jairo Cavalcante"
+        width="1254"
+        height="1254"
+        loading="lazy"
+      />
+      <p class="small">
+        Já faz parte da escola?{" "}
+        <a class="text-link" href="/login">
+          Acesse a Área do aluno →
+        </a>
+      </p>
+    </section>
+    <section class="ebook-form-card" aria-labelledby="ebook-form-title">
+      <h2 id="ebook-form-title">Receba seu ebook gratuito</h2>
+      <p>Preencha seus dados para receber o ebook por email.</p>
+      <script is:inline src="https://cdn.sendfox.com/js/embed.js" data-form="10yygv" data-api="https://sendfox.com" async></script>
+      <noscript><p>Ative o JavaScript do navegador para preencher o formulário.</p></noscript>
+    </section>
+  </main>
+</Base>
+
+<style>
+  .ebook-page > section > img.ebook-cover {
+    height: auto;
+    object-fit: contain;
+  }
+  .ebook-form-card :global(.sendfox-embed) {
+    max-width: 100% !important;
+  }
+</style>

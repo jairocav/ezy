@@ -1,0 +1,75 @@
+---
+import Base from '../layouts/Base.astro';
+import CommunityForm from '../components/CommunityForm';
+import {COMMUNITY_JOIN_LABEL} from '../content/community';
+import {staticContext} from '../server/page';
+export const prerender = true;
+const {site,viewer} = await staticContext(Astro.request);
+---
+<Base site={site} viewer={viewer} isStatic title="Comunidade de Capelães" description="Conecte-se com capelães de diferentes áreas, compartilhe experiências e fortaleça sua formação. Apenas 100 vagas na Comunidade de Capelães. Participe pelo link de acesso.">
+<main>
+<header class="page-intro wrap"><a class="breadcrumb" href="/">Início / Comunidade Capelães</a><p class="section-label">ACADEMIA DA CAPELANIA</p><h1>Comunidade de Capelães</h1><p>Quem cuida de pessoas também precisa de um lugar para crescer.</p><p><strong>Apenas 100 vagas para a comunidade de capelania.</strong></p><a class="button" href="#solicitar-convite">{COMMUNITY_JOIN_LABEL}</a></header>
+<div class="wrap community-content"><article><p>A missão de um capelão é cercada de desafios, responsabilidades e experiências que nem sempre podem ser compreendidos por quem não vivencia a realidade da capelania. Por isso, acreditamos que nenhum capelão deveria desenvolver sua missão sozinho.</p>
+<p>A Comunidade de Capelães da Academia da Capelania nasceu para ser um ambiente exclusivo de conexão, aprendizado, compartilhamento de experiências e formação continuada, reunindo pessoas que possuem um propósito em comum: servir ao próximo com excelência, amor, conhecimento e responsabilidade.</p>
+<p>Mais do que um espaço de convivência virtual, somos uma comunidade comprometida com o desenvolvimento humano, ministerial, intelectual e espiritual de cada capelã e capelão.</p>
+<h2>Uma comunidade para todas as capelanias</h2>
+<p>Independentemente da sua área de atuação, aqui você encontrará pessoas que compartilham dos mesmos valores, propósitos e desafios.</p>
+<p>Nossa comunidade acolhe capelães das mais diversas áreas:</p>
+<ul class="check-list">
+<li>Capelania Hospitalar;</li>
+<li>Capelania Atípica;</li>
+<li>Capelania Escolar;</li>
+<li>Capelania Prisional;</li>
+<li>Capelania Empresarial;</li>
+<li>Capelania Militar;</li>
+<li>Capelania Esportiva;</li>
+<li>Capelania Assistencial;</li>
+<li>Capelania Comunitária;</li>
+<li>E demais modalidades de capelania.</li>
+</ul>
+<p>Se você ainda não é capelão, mas sente em seu coração o desejo de desenvolver esse ministério, este espaço também é para você. Aqui poderá conhecer melhor a missão da capelania, aprender com pessoas experientes e encontrar direcionamento para sua formação.</p>
+<h2>Por que você precisa fazer parte desta comunidade?</h2>
+<p>A formação do capelão não termina quando ele recebe seu certificado. Cada pessoa assistida, cada realidade encontrada e cada desafio enfrentado exige novos conhecimentos, sensibilidade e preparo.</p>
+<p>Participar de uma comunidade de capelães significa ter acesso à experiência coletiva de pessoas que vivenciam situações semelhantes às suas, ampliando seus conhecimentos e fortalecendo suas competências.</p>
+<p>Na nossa comunidade, você poderá:</p>
+<ul class="check-list">
+<li>Compartilhar experiências e aprendizados;</li>
+<li>Aprender com capelães de diferentes áreas;</li>
+<li>Esclarecer dúvidas sobre sua atuação ministerial;</li>
+<li>Participar de discussões e reflexões;</li>
+<li>Aprofundar seus conhecimentos sobre capelania;</li>
+<li>Ter contato com conteúdos de formação continuada;</li>
+<li>Desenvolver novas habilidades de acolhimento, escuta e comunicação empática;</li>
+<li>Construir relacionamentos com outros capelães;</li>
+<li>Fortalecer sua identidade, seu propósito e sua maturidade espiritual;</li>
+<li>Contribuir para o crescimento de outros capelães com suas próprias experiências.</li>
+</ul>
+<p>O conhecimento que você possui pode transformar a atuação de outro capelão, assim como a experiência de outro capelão pode transformar a sua.</p>
+<h2>Um ambiente organizado para o seu crescimento</h2>
+<p>Nossa comunidade possui uma estrutura especialmente desenvolvida para favorecer a troca de conhecimentos e experiências.</p>
+<h3>Canal Geral da Comunidade</h3>
+<p>Um espaço de integração entre todos os membros, independentemente da modalidade de capelania, destinado ao compartilhamento de conhecimentos, reflexões, experiências, orientações e assuntos de interesse coletivo.</p>
+<h3>Canais Exclusivos por Área de Capelania</h3>
+<p>Ambientes dedicados às diferentes modalidades de capelania, nos quais os participantes poderão aprofundar assuntos específicos, discutir os desafios de sua área de atuação, compartilhar boas práticas e aprender com pessoas que vivenciam realidades semelhantes.</p>
+<p>Essa estrutura permite que você desenvolva tanto uma visão ampla da capelania quanto conhecimentos específicos para o exercício de sua missão.</p>
+<h2>Exclusividade, pertencimento e propósito</h2>
+<p>Nossa comunidade não é simplesmente mais um grupo de mensagens ou uma rede social aberta ao público. É um ambiente reservado, destinado a pessoas verdadeiramente interessadas no crescimento da capelania e na excelência do cuidado humano e espiritual.</p>
+<p>Queremos construir uma cultura de cooperação, respeito, aprendizado e desenvolvimento contínuo, na qual cada participante seja reconhecido tanto pelo que pode aprender quanto pelo que pode ensinar.</p>
+<h2>Faça parte desta comunidade</h2>
+<p>São apenas 100 vagas para a comunidade de capelania. Preencha o formulário para registrar seu interesse. Após o envio, acesse a comunidade e responda às perguntas obrigatórias na plataforma.</p>
+<p>Essa organização tem como propósito preservar a qualidade das interações, o respeito entre os participantes e a essência da nossa comunidade.</p>
+<p>Após registrar seus dados, clique em “Quero fazer parte da comunidade agora” e siga as orientações de ingresso na plataforma.</p>
+<p>Não importa se você possui muitos anos de experiência, se está iniciando sua atuação ou se ainda deseja tornar-se capelão. Existe um espaço para você crescer, compartilhar e contribuir.</p>
+<p>Não limite seu crescimento à sua própria experiência. Permita-se crescer com a experiência de outros capelães.</p>
+<p>Venha fazer parte de uma comunidade que acredita que cuidar de pessoas é uma missão, mas aprender continuamente a cuidar melhor é uma responsabilidade.</p>
+<p>Comunidade de Capelães — Academia da Capelania</p>
+<p>Unidos pelo propósito. Fortalecidos pelo conhecimento. Preparados para servir.</p>
+<p>Dê o próximo passo e faça parte da nossa comunidade.</p></article>
+<section id="solicitar-convite" aria-label="Formulário de interesse na comunidade"><CommunityForm client:load /></section></div>
+</main>
+</Base>
+<style>
+.community-content{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(320px,1fr);gap:clamp(28px,5vw,80px);align-items:start;padding-bottom:80px}
+article h2{margin-top:2.5rem;font-size:1.75rem}article h3{margin-top:1.8rem}article p{line-height:1.8;color:var(--text-secondary,#56667B)}#solicitar-convite{scroll-margin-top:110px}
+@media(max-width:850px){.community-content{grid-template-columns:1fr}}
+</style>

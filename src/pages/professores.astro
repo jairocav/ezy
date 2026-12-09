@@ -1,0 +1,90 @@
+---
+import Base from "../layouts/Base.astro";
+import AcademyCTA from "../components/AcademyCTA.astro";
+import { TEACHER } from "../content/teacher";
+import { staticContext } from "../server/page";
+export const prerender = true;
+const { site, viewer } = await staticContext(Astro.request);
+---
+
+<Base
+  site={site}
+  viewer={viewer}
+  isStatic
+  title="Professor Jairo Cavalcante"
+  description="Conheça Jairo Cavalcante, professor da Capelania Saúde da Alma, e sua atuação em capelania, aconselhamento e administração hospitalar."
+>
+  <main>
+    <header class="page-intro wrap">
+      <a class="breadcrumb" href="/">
+        Início / Professor
+      </a>
+      <h1>{TEACHER.name}</h1>
+      <p>{TEACHER.role} · Capelania Saúde da Alma</p>
+    </header>
+    <section class="wrap professor-profile">
+      <div>
+        <h2>Conhecimento a serviço do cuidado.</h2>
+        <p>{TEACHER.bio}</p>
+        <p>{TEACHER.paragraphs[0]}</p>
+        <div class="hero-actions">
+          <a class="button" href="/programas">
+            Conhecer os programas ↗
+          </a>
+          <a class="text-link" href="/ebook">
+            Acessar o e-book →
+          </a>
+        </div>
+      </div>
+      <figure>
+        {TEACHER.photoUrl ? (
+          <img
+            class="teacher-portrait"
+            src={TEACHER.photoUrl}
+            alt={`Professor ${TEACHER.name}`}
+            width="524"
+            height="524"
+          />
+        ) : (
+          <img
+            src="https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=900&q=85"
+            alt="Livro e caderno sobre uma mesa de estudo"
+            width="900"
+            height="700"
+            loading="lazy"
+          />
+        )}
+        <figcaption>
+          {TEACHER.photoUrl
+            ? TEACHER.name
+            : "Estudo e reflexão para uma presença que acolhe. Imagem ilustrativa."}
+        </figcaption>
+      </figure>
+    </section>
+    <section class="wrap professor-biography" aria-labelledby="trajectory-title">
+      <h2 id="trajectory-title">Uma trajetória dedicada ao cuidado</h2>
+      {TEACHER.paragraphs.slice(1).map(paragraph => <p>{paragraph}</p>)}
+      <p class="professor-conviction">{TEACHER.conviction}</p>
+      <div class="professor-details">
+        <section aria-labelledby="qualifications-title">
+          <h2 id="qualifications-title">Formação e qualificações</h2>
+          <ul>{TEACHER.qualifications.map(item => <li>{item}</li>)}</ul>
+        </section>
+        <section aria-labelledby="experience-title">
+          <h2 id="experience-title">Experiência profissional</h2>
+          <ul>{TEACHER.experience.map(item => <li>{item}</li>)}</ul>
+        </section>
+        <section aria-labelledby="subjects-title">
+          <h2 id="subjects-title">Áreas de ensino e pesquisa</h2>
+          <ul>{TEACHER.subjects.map(item => <li>{item}</li>)}</ul>
+        </section>
+        <section aria-labelledby="philosophy-title">
+          <h2 id="philosophy-title">Filosofia de ensino</h2>
+          <p>{TEACHER.philosophy}</p>
+          <p class="professor-conviction">{TEACHER.motto}</p>
+        </section>
+      </div>
+    </section>
+    <AcademyCTA />
+  </main>
+</Base>

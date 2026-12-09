@@ -1,0 +1,54 @@
+---
+import Base from '../layouts/Base.astro';
+import ProgramCard from '../components/ProgramCard.astro';
+import AcademyCTA from '../components/AcademyCTA.astro';
+import {TEACHER} from '../content/teacher';
+import {programs,photo} from '../content/academy';
+import {staticContext} from '../server/page';
+export const prerender=true;
+const {site,viewer}=await staticContext(Astro.request);
+---
+<Base site={site} viewer={viewer} isStatic title="Cursos de Capelania Online" description="Conheça a formação online em capelania hospitalar, capelania atípica e Saúde da Alma. Cursos, treinamentos e mentorias para acolher e cuidar de pessoas.">
+<main><section class="hero wrap"><div class="hero-copy"><div class="hero-label"><span></span> Academia Interativa de Capelania Online</div><h1>Seu amor ao próximo<br/>pode ir <em>mais longe.</em></h1><p>Transforme sua vontade de cuidar em preparo para acolher. Aprenda capelania com sensibilidade, conhecimento e um propósito que conecta vidas.</p><div class="hero-actions"><a class="button" href="/programas">Encontre seu curso <span aria-hidden="true">↗</span></a><a class="quiet-link" href="/matriculas">Como funciona <span aria-hidden="true">→</span></a></div><div class="hero-assurance"><span>Aprenda de onde estiver</span><span>Leve o cuidado para a vida</span></div></div><div class="hero-visual"><img class="hero-photo" src={'/images/principal.png'} alt="Capelão oferecendo água e escuta a um homem em situação de rua" width="1100" height="1000" fetchpriority="high"/><div class="photo-tag"><svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 20s-8-4.8-8-10a4.5 4.5 0 0 1 8-3 4.5 4.5 0 0 1 8 3c0 5.2-8 10-8 10Z"/></svg><div><strong>Cuidar é estar presente.</strong><span>O preparo faz a diferença.</span></div></div><span class="photo-caption">IMAGEM ILUSTRATIVA · NOSSO PROPÓSITO É REAL</span></div></section>
+<section class="values-strip"><div class="wrap values-grid">{[['Escuta que acolhe','Aprenda a ouvir com atenção e respeito.'],['Conhecimento que prepara','Construa uma base ética para servir.'],['Propósito que conecta','Leve o cuidado para a sua comunidade.']].map(([title,text])=><div><span class="value-icon" aria-hidden="true">✓</span><div><h2>{title}</h2><p>{text}</p></div></div>)}</div></section>
+<section class="section wrap"><div class="section-head"><div><p class="section-label">APRENDA PARA FAZER A DIFERENÇA</p><h2>Existe um caminho para o seu propósito.</h2><p>Do primeiro passo ao cuidado em contextos específicos. Encontre o seu.</p></div><a class="text-link" href="/programas">Todos os cursos ↗</a></div><div class="program-grid">{programs.map(program=><ProgramCard program={program}/>)}</div><p class="editorial-note">Catálogo da Academia: valores de lançamento propostos e condições sujeitas à confirmação. Consulte o curso para acompanhar a disponibilidade.</p></section>
+<section class="mission-section"><div class="wrap mission-grid"><img src={'/images/presenca.png'} alt="Grupo de capelães reunidos, com coletes de capelania" width="900" height="700" loading="lazy"/><div><p class="section-label">MAIS DO QUE APRENDER. ESTAR PRESENTE.</p><h2>Você não precisa ter todas as respostas.<br/><em>Precisa aprender a acolher.</em></h2><p>A capelania começa no encontro com o outro. Nossa proposta é ajudar você a desenvolver uma presença sensível, respeitosa e consciente dos limites da sua atuação.</p><ul class="check-list"><li>Escutar sem julgar e respeitar diferentes histórias.</li><li>Acolher com ética, empatia e responsabilidade.</li><li>Reconhecer quando buscar uma rede de apoio.</li></ul><a class="text-link" href="/professores">Conheça o professor ↗</a></div></div></section>
+<section class="community-invitation" aria-labelledby="community-home-title">
+  <div class="wrap community-invitation-grid">
+    <div class="community-invitation-copy">
+      <p class="community-eyebrow">APRENDA, COMPARTILHE E CRESÇA COM OUTROS CAPELÃES</p>
+      <h2 id="community-home-title">Faça parte da <em>Comunidade de Capelães.</em></h2>
+      <p class="community-lead">Você cuida de pessoas. Aqui, encontra apoio para fortalecer sua missão.</p>
+      <p class="community-description">Troque experiências com capelães de diferentes áreas, aprofunde seus conhecimentos e construa conexões com quem compartilha o propósito de servir.</p>
+      <p class="community-spots">Apenas <strong>100 vagas</strong> para a comunidade de capelania.</p>
+      <a class="button community-join-button" href="/comunidade-capelaes#solicitar-convite">Quero fazer parte da comunidade agora <span aria-hidden="true">→</span></a>
+    </div>
+    <aside class="community-benefits" aria-label="Benefícios da comunidade">
+      <h3>Sua missão fica mais forte quando você não caminha sozinho.</h3>
+      <ul>
+        <li><strong>Conexões com propósito</strong><span>Conheça pessoas que entendem os desafios da capelania.</span></li>
+        <li><strong>Aprendizado que continua</strong><span>Compartilhe experiências e amplie seu preparo para cuidar.</span></li>
+        <li><strong>Um espaço para pertencer</strong><span>Encontre troca, acolhimento e colaboração em sua caminhada.</span></li>
+      </ul>
+    </aside>
+  </div>
+</section>
+<section class="wrap ebook-offer" aria-labelledby="ebook-offer-title"><div><p class="section-label">UM PRESENTE PARA QUEM DESEJA CUIDAR</p><h2 id="ebook-offer-title">Quer ganhar um e-book gratuito de capelania?</h2><p>Conheça quatro ferramentas para acolher com mais sensibilidade: solidariedade, empatia, resiliência e compaixão. Um material do professor Jairo Cavalcante para quem deseja começar ou aprofundar sua reflexão sobre o cuidado.</p><p class="small">19 páginas · Acesso após preencher o formulário · Sem pagamento</p></div><a class="button" href="/ebook">Quero meu e-book gratuito ↗</a></section><section class="wrap home-teachers single-teacher"><div><h2>Quem ensina também<br/>faz parte do cuidado.</h2><p>Conheça o professor que conduz essa caminhada na Capelania Saúde da Alma.</p><a class="text-link" href="/professores">Conhecer o professor ↗</a></div><div class="teacher-profile-summary">{TEACHER.photoUrl && <img class="teacher-portrait" src={TEACHER.photoUrl} alt={`Professor ${TEACHER.name}`} width="524" height="524" loading="lazy"/>}<p class="category">{TEACHER.role}</p><h3>{TEACHER.name}</h3><p>{TEACHER.shortBio}</p><a class="text-link" href="/ebook">Conheça seu material de capelania →</a></div></section><AcademyCTA/></main></Base>
+
+<style>
+.community-invitation{margin-block:36px 64px;padding-block:clamp(48px,6vw,88px);background:#F0F6FA;border-block:1px solid #DBE5ED}
+.community-invitation-grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:center}
+.community-invitation .community-eyebrow{font-size:14px;font-weight:750;letter-spacing:.1em;color:#005B9F;line-height:1.6;margin:0 0 20px}
+.community-invitation h2{font-size:clamp(34px,4.4vw,60px);font-weight:750;line-height:1.12;letter-spacing:-.035em;margin:0 0 24px;color:#001B49}
+.community-invitation h2 em{display:block;color:#005B9F}
+.community-invitation .community-lead{font-size:clamp(21px,2vw,26px);font-weight:600;line-height:1.5;color:#001B49;margin:0 0 16px}
+.community-invitation .community-description{font-size:19px;line-height:1.7;margin:0 0 24px}
+.community-invitation .community-spots{font-size:19px;color:#001B49;border-left:4px solid #E8BD70;padding-left:14px;margin:0 0 24px}
+.community-invitation .community-join-button{font-size:18px;padding:20px 24px;min-height:64px;white-space:normal;text-align:center;line-height:1.4;max-width:100%}
+.community-benefits{background:#FFFFFF;border:1px solid #DBE5ED;border-top:4px solid #E8BD70;border-radius:12px;padding:clamp(24px,3vw,40px)}
+.community-benefits h3{font-size:clamp(24px,2.4vw,30px);line-height:1.35;margin:0 0 28px}
+.community-benefits ul{list-style:none;padding:0;margin:0;display:grid;gap:24px}
+.community-benefits li{display:grid;gap:6px;padding-left:20px;border-left:3px solid #36BCEB}
+.community-benefits strong{font-size:19px;color:#001B49}.community-benefits span{font-size:17px;color:#56667B;line-height:1.65}
+@media(max-width:850px){.community-invitation-grid{grid-template-columns:1fr}.community-invitation .community-join-button{width:100%}.community-invitation{margin-block:24px 40px}}
+</style>

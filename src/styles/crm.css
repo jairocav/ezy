@@ -1,0 +1,143 @@
+:root {
+  color-scheme: light;
+  --bg: #ffffff;
+  --surface: #f0f6fa;
+  --ink: #001b49;
+  --muted: #56667b;
+  --line: #dbe5ed;
+  --accent: #005b9f;
+  --accent-ink: #fff;
+  --danger: #b42336;
+}
+.crm-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: end;
+  margin-bottom: 25px;
+}
+.crm-filters .field {
+  flex: 1;
+  min-width: 160px;
+  margin: 0;
+}
+.crm-filters .button {
+  margin-bottom: 2px;
+}
+.crm-table-scroll {
+  overflow: auto;
+}
+.app-table small {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 5px;
+}
+.crm-form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+.crm-facts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-block: 20px 30px;
+}
+.crm-facts dt {
+  color: var(--muted);
+  font-size: 12px;
+}
+.crm-facts dd {
+  margin: 5px 0 0;
+  font-size: 14px;
+}
+.crm-editor {
+  scroll-margin-top: 25px;
+}
+.consent-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 14px;
+  line-height: 1.6;
+  margin-block: 20px;
+}
+.consent-row input {
+  width: 18px !important;
+  height: 18px;
+  flex-shrink: 0;
+  accent-color: var(--accent);
+}
+.stat {
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+}
+.stat strong {
+  font-size: 28px;
+}
+.stat span {
+  font-size: 13px;
+  color: var(--muted);
+}
+.app-card .form input,
+.app-card.form input,
+.app-card select,
+.app-card textarea {
+  font: inherit;
+}
+.app-card [aria-invalid="true"] {
+  border-color: var(--danger);
+}
+.app-card + .app-card {
+  margin-top: 24px;
+}
+.app-card a {
+  overflow-wrap: anywhere;
+}
+.app-table th {
+  white-space: nowrap;
+}
+.app-table td {
+  min-width: 120px;
+}
+.app-card textarea {
+  width: 100%;
+}
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid #005b9f;
+  outline-offset: 3px;
+}
+@media (max-width: 650px) {
+  .crm-form-grid,
+  .crm-facts {
+    grid-template-columns: 1fr;
+  }
+  .crm-filters {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+  .app-page-head {
+    flex-wrap: wrap;
+  }
+  .app-card {
+    padding: 18px;
+  }
+  .crm-table-scroll {
+    max-width: 100%;
+  }
+  .app-main {
+    min-width: 0;
+  }
+}
+.app-body .crm-filters,
+.app-body .crm-editor .form,
+.app-body .app-card.form {
+  max-width: none;
+  width: 100%;
+}

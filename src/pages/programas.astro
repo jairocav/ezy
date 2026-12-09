@@ -1,0 +1,32 @@
+---
+import Base from '../layouts/Base.astro';
+import {programs,photo} from '../content/academy';
+import {staticContext} from '../server/page';
+export const prerender=true;
+const {site,viewer}=await staticContext(Astro.request);
+---
+<Base site={site} viewer={viewer} isStatic title="Curso, Treinamentos e Mentorias" description="Conheça os cursos de Capelania Atípica, Saúde da Alma, Hospitalar e Formação do Capelão: conteúdos, requisitos e condições propostas.">
+<main>
+<header class="page-intro wrap"><a class="breadcrumb" href="/">Início / Cursos</a><h1>Curso, Treinamentos e Mentorias</h1><p>Quatro caminhos de formação para desenvolver presença, escuta e cuidado humano e espiritual.</p></header>
+<div class="wrap">
+<p class="notice">Conheça o catálogo da Academia. Os valores de lançamento são propostas comerciais; datas, acesso, certificação e condições indicadas como sugeridas dependem de confirmação. As matrículas ainda não estão anunciadas como abertas.</p>
+<nav class="program-jump" aria-label="Escolha um curso">{programs.map(p=><a href={`#${p.slug}`}>{p.title} ↓</a>)}</nav>
+{programs.map(p=><section class="program-detail" id={p.slug} aria-labelledby={`${p.slug}-title`}>
+<div><img class="course-image" src={photo(p.image)} alt={`Imagem ilustrativa do curso ${p.title}`} width="950" height="500" loading="lazy"/><div class="detail-price"><div><del class="price-original" aria-label={`Preço original: ${p.regularPrice}`}>{p.regularPrice}</del><strong>{p.price}</strong><span class="price-promo">Promocional</span></div></div><p>Parcelamento conforme as condições da plataforma de pagamento, a confirmar.</p><p class="category">{p.status}</p><a class="button" href="/matriculas">Consultar orientações ↗</a><p class="small muted">Link de inscrição e pagamento ainda não disponível.</p></div>
+<div><span class="category">{p.category} · {p.hours}</span><h2 id={`${p.slug}-title`}>{p.fullTitle}</h2><p class="muted">{p.format} · {p.duration}</p>{p.presentation.map(text=><p>{text}</p>)}
+<div class="faq course-details">{p.details.map(detail=><details open={detail.title==='Conteúdo programático'}><summary>{detail.title}<span aria-hidden="true">+</span></summary><div class="course-detail-body">{detail.lines.map(line=>line.startsWith('- ')?<p class="course-list-line">• {line.slice(2)}</p>:<p>{line}</p>)}</div></details>)}</div>
+</div></section>)}
+</div>
+</main></Base>
+
+<style>
+  .program-detail .course-image {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 19 / 10;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 7px;
+  }
+</style>
